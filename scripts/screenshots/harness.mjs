@@ -44,7 +44,9 @@ export const pair = (file, extra = {}) => [
   { file: `${file}-dark`, theme: "dark", ...extra },
 ];
 
-export const launch = () => chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+// --disable-partial-raster: redraw whole tiles, so anti-aliased edges do not depend on the frames drawn before.
+export const launch = () =>
+  chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 
 // A page ready to host a card, its clock fixed at the mock's NOW (the timers keep running) and the latency probe
 // answering the mock's value (no network).
@@ -99,16 +101,16 @@ export const cardClip = async (page, width, { banner = false } = {}) => {
 export const PERIOD = 8000;
 
 // Pauses every CSS animation of the page at `frac` of the 8 s period (every animation of the cards lasts a divisor
-// of it, so a recording stepped this way loops seamlessly at its real speed). The cards' shadow trees are walked by hand.
+// of it, so a recording stepped this way loops seamlessly at its real speed). The cards' shadow trees are walked by hand,
+// the animations taken from each root (the document and every shadow root): a root's getAnimations() also returns
+// those of ::before / ::after, which an element's own getAnimations() leaves out (they kept running in the capture).
 export const freeze = (page, frac) =>
   page.evaluate(
     ({ f, period }) => {
-      const anims = [];
+      const anims = new Set();
       const walk = (root) => {
-        for (const el of root.querySelectorAll("*")) {
-          anims.push(...el.getAnimations());
-          if (el.shadowRoot) walk(el.shadowRoot);
-        }
+        for (const a of root.getAnimations()) anims.add(a);
+        for (const el of root.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot);
       };
       walk(document);
       for (const a of anims) {
