@@ -118,7 +118,7 @@ export const STYLE = `
   .chips .renew { margin-left: auto; font-size: 12px; line-height: 16px; color: var(--secondary-text-color); white-space: nowrap; }
   .content { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
   .inds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .ind { min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px;
+  .ind { min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
          background: var(--secondary-background-color, rgba(127,127,127,.08)); }
   .ind > div { min-width: 0; }
   .ind .lbl { font-size: 12px; line-height: 16px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -135,7 +135,7 @@ export const STYLE = `
   /* Service tiles, the size of Home Assistant's Tile card: a healthy service stays neutral, only an issue is coloured
      (icon badge, state line and dot), the background never tinted. */
   .tile { all: unset; position: relative; box-sizing: border-box; cursor: pointer; min-width: 0; min-height: 56px;
-          display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 12px; --t: var(--cc-ok);
+          display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 10px; --t: var(--cc-ok);
           background: var(--secondary-background-color, rgba(127,127,127,.08)); transition: background .2s; }
   .tile.warn { --t: var(--cc-warn); } .tile.alert { --t: var(--cc-alert); } .tile.idle { --t: var(--cc-idle); }
   .tile:hover { background: color-mix(in srgb, var(--t) 13%, var(--secondary-background-color, transparent)); }
@@ -149,13 +149,13 @@ export const STYLE = `
   .tile .tname { font-size: 14px; font-weight: 500; line-height: 1.25; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile .tstate { font-size: 12px; line-height: 1.25; color: var(--secondary-text-color); overflow-wrap: break-word; }
   .tile.warn .tstate, .tile.alert .tstate { color: var(--t); }
-  /* Buttons: tinted, never filled. */
+  /* No filled button (ha-* charter): an outline on a see-through face, the same size as before (border-box, 1 px less
+     padding); the main action of a block (open, settings) shows by its accent outline and text. */
   .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .btn { all: unset; box-sizing: border-box; cursor: pointer; max-width: 100%; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500;
-         line-height: 1.25; text-align: center; color: var(--primary-text-color); background: var(--secondary-background-color, rgba(127,127,127,.08)); }
-  .btn:hover { background: color-mix(in srgb, var(--primary-text-color) 8%, var(--secondary-background-color, transparent)); }
-  .btn.tint { color: color-mix(in srgb, var(--cc-primary) 70%, var(--primary-text-color)); background: color-mix(in srgb, var(--cc-primary) 16%, transparent); }
-  .btn.tint:hover { background: color-mix(in srgb, var(--cc-primary) 24%, transparent); }
+  .btn { all: unset; box-sizing: border-box; cursor: pointer; max-width: 100%; border-radius: 18px; padding: 7px 13px; font-size: 13px; font-weight: 500;
+         line-height: 1.25; text-align: center; color: var(--primary-text-color); background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+  .btn:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--cc-primary) 8%, transparent); border-color: color-mix(in srgb, var(--cc-primary) 40%, transparent); }
+  .btn.tint { border-color: color-mix(in srgb, var(--cc-primary) 60%, transparent); color: color-mix(in srgb, var(--cc-primary) 40%, var(--primary-text-color, #212121)); }
   .btn[aria-disabled="true"] { cursor: default; opacity: .6; }
   .msg { padding: 14px 16px 16px; font-size: 13px; line-height: 1.45; color: var(--secondary-text-color); }
   .msg .btn { margin-top: 10px; }

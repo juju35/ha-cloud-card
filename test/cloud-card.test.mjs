@@ -363,6 +363,29 @@ test("editor: a new hass does not hand the form a new schema or new data", () =>
   assert.notEqual(ed._form.data, data);
 });
 
+test("editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...cc.STRINGS.fr };
+  for (const k of Object.keys(fr)) cc.STRINGS.fr[k] = cc.STRINGS.en[k];
+  try {
+    const ed = new cc.CloudCardEditor();
+    const config = { type: "custom:cloud-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = { language: "en", states: {} };
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "language" }), cc.STRINGS.en.ed_language);
+    Object.assign(cc.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "language" }), fr.ed_language);
+  } finally {
+    Object.assign(cc.STRINGS.fr, fr);
+  }
+});
+
 test("sizes use base 1024 IEC units with 2/1/0 decimals", async () => {
   const el = await card(cc.CloudCard, {});
   assert.deepEqual(
