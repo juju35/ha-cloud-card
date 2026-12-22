@@ -21,11 +21,12 @@ export const STYLE = `
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: none; }
 
   /* ── Illustrated header: 90 px, the scene on the right standing on a 10 px network strip ── */
-  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: min(120px, 46%);
+  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: min(122px, 46%);
             --sky-text: #0d2a45; --sky-muted: #3b5b78;
             background: linear-gradient(90deg, #f1f8ff 0%, #e2f1fd 34%, #b9def8 70%, #9fd0f3 100%); }
   .banner.night { --sky-text: #ffffff; --sky-muted: rgba(255,255,255,.78);
                   background: linear-gradient(90deg, #1b2f52 0%, #15284a 36%, #0f1f3d 72%, #0a1830 100%); }
+  .banner .hill { position: absolute; left: 0; bottom: var(--strip-h); width: 100%; height: 18px; }
   .banner .scene { position: absolute; right: 0; bottom: var(--strip-h); height: calc(100% - var(--strip-h)); width: var(--scene-w); overflow: hidden; }
   /* The network strip: cyan packets on a navy cable, running while the cloud is reached; cut off, red dashes on grey. */
   .strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip-h); background-color: #1e3a5f;
@@ -76,7 +77,6 @@ export const STYLE = `
   .stats span { white-space: nowrap; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
   .stats span::before { content: "·"; display: inline-block; width: 10px; text-align: center; }
   /* Scene: sky details and the tunnel. */
-  .scene .clouds { fill: #ffffff; opacity: .92; }
   .scene .stars { fill: #ffffff; opacity: .85; }
   .scene .tube { fill: none; stroke-width: 2; opacity: .55; }
   .scene .dots { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 9; animation: cc-flow 1s linear infinite; }
@@ -84,7 +84,7 @@ export const STYLE = `
   .scene .dots.wait { animation-duration: 2s; }
   .scene .cut { fill: none; stroke: #9aa3ae; stroke-width: 1.6; stroke-dasharray: 3 3; }
   /* ── Animations (each one a divisor of 8 s) ── */
-  .scene .cloud { animation: cc-drift 4s ease-in-out infinite alternate; }
+  .scene .hub { animation: cc-drift 4s ease-in-out infinite alternate; }
   .scene .stars .tw { animation: cc-twinkle 4s ease-in-out infinite; }
   .scene .stars .tw:nth-child(2n) { animation-delay: -2s; }
   .scene .blink { animation: cc-twinkle 2s ease-in-out infinite; }
@@ -96,7 +96,7 @@ export const STYLE = `
     .scene *, .strip { animation: none !important; }
   }
   /* The mini card's detail button sits in the top-right corner (5 + 24 px): the scene steps left of it at full size,
-     its cloud no longer under the button. The hill runs on past the scene's right edge (x 240), under the button. */
+     its pill no longer under the button. */
   @container (min-width: 301px) {
     .banner:has(> .zoom) .scene { right: 34px; overflow: visible; }
     .banner:has(> .zoom) .head { right: calc(var(--scene-w) + 34px); }
