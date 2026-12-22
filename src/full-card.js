@@ -5,7 +5,7 @@ import { BRANDS, ICONS } from "./core.js";
 import { DAY, clamp, esc, fmtLang, maskUrl, plural, svgIcon, t, textWidth } from "./helpers.js";
 import { ASSISTANTS, CERT_SPAN, EVERY, buildModel, cloudBackup, discover, exposedCount, uptimeOf } from "./home-assistant-cloud.js";
 import { inDialog, morph, navigate, watchOutside } from "./shadow-dom-patching.js";
-import { sceneSvg } from "./illustration.js";
+import { hillSvg, sceneSvg } from "./illustration.js";
 import { STYLE } from "./styles.js";
 
 export let _ccUid = 0;
@@ -429,7 +429,7 @@ export class CloudCard extends HTMLElement {
     const night = this._night();
     const strip = m.link === "down" ? "down" : m.link;
     return `<div class="banner${night ? " night" : ""}${m.link === "ok" ? "" : " still"}">
-      ${sceneSvg(m.link, night, this._uid, this._pill(m))}
+      ${hillSvg(night)}${sceneSvg(m.link, night, this._pill(m))}
       <div class="strip ${strip}"></div>
       <div class="head">${head}</div>
       ${zoom ? this._zoomButton(night ? "on-night" : "") : ""}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn: a modern house and its fir tree on a hill that runs under the whole banner, a large cloud with its padlock, the phone away, and the latency beside it.
+- Cut off, a red cross takes the padlock's place in the cloud and the links break; connecting, everything turns amber. The flowing dots, the blinking box and the drifting cloud are kept.
+
 ## 1.1.7 - 2026-12-12
 
 ### Fixes
