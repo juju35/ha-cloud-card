@@ -200,12 +200,10 @@ test("night picture: the dark theme alone, unless forced by illustration_theme",
   assert.equal(await night({ illustration_theme: "night" }, { darkMode: false }, up), true);
 });
 
-test("night banner: the moon's mask id is unique per card; connecting: amber, slower flow", async () => {
+test("night banner: no id in the picture, two cards on a page never share one; connecting: amber, slower flow", async () => {
   const a = (await card(cc.CloudCard, { illustration_theme: "night" }))._render();
-  const b = (await card(cc.CloudCard, { illustration_theme: "night" }))._render();
-  const id = (h) => h.match(/id="(cc-moon-\d+)"/)[1];
-  assert.notEqual(id(a), id(b));
-  assert.ok(a.includes(`url(#${id(a)})`) && a.includes("banner night"));
+  assert.ok(a.includes("banner night") && a.includes('class="stars"'));
+  assert.doesNotMatch(/<svg class="scene"[\s\S]*?<\/svg>/.exec(a)[0], / id="/);
   const el = await card(cc.CloudCard);
   el._data.status = { ...el._data.status, cloud: "connecting" };
   const html = el._render();
