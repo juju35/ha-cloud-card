@@ -272,7 +272,7 @@ The source is split into ES modules under `src/` (entry `src/index.js`); `npm ru
 
 1. Bump `version` in `package.json` (and `package-lock.json`)
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-cloud-card/blob/main/CHANGELOG.md)
-3. Merge to `main`: the **Release** workflow builds the card, creates the tag and the GitHub release with the changelog section as notes, and attaches `cloud-card.js` and its translation files
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it builds the card, creates the tag and the GitHub release with the changelog section as notes, and attaches `cloud-card.js` and its translation files
 
 ## Translations
 
