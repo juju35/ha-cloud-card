@@ -331,13 +331,24 @@ export class CloudCard extends HTMLElement {
     this._fitPill();
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The status pill goes on the title row, right after the title, only when the whole title and the pill's whole
   // label fit there; otherwise it takes its own line under the subtitle (.pill-below) and the title keeps its row
   // (cut only when it does not fit alone). The subtitle then keeps one line (its whole text in its tooltip), and when
   // the block still runs out of the banner or into its ground strip, or the label does not fit its own line, the pill
   // keeps its dot alone (.pill-dot, the label in its tooltip and aria-label). Measured after each render and on each
   // new width, never by a fixed width, so that every language fits.
-  _fitPill() {
+  _measurePill() {
     for (const t of this.shadowRoot?.querySelectorAll?.(".titles") || []) {
       const chips = [...t.querySelectorAll(".hst")];
       if (!chips[0]?.getBoundingClientRect) continue;
