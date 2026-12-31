@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-card/main/images/icon.svg" alt="Cloud Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-cloud-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 **Home Assistant Cloud** (Nabu Casa) and remote access at a glance, under an animated illustration: a house linked to the cloud, linked to a phone, with the data flowing along the links. When the cloud connection drops, the check turns into a red cross and the flow stops.
 
 The cards read the [Home Assistant Cloud integration](https://www.home-assistant.io/integrations/cloud/) directly: nothing to configure, add the card and it shows the cloud connection, the remote access and its certificate, the subscription, cloud backups, Alexa, Google Assistant, webhooks and cloud text-to-speech.
