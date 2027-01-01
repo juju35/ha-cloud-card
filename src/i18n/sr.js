@@ -87,6 +87,7 @@ export default {
   zoom_out: "Назад на компактни приказ",
   ed_title: "Наслов",
   ed_remote_entity: "Сензор Remote UI",
+  ed_animations: "Анимације",
   ed_illustration: "Илустровани банер",
   ed_illustration_theme: "Тема банера",
   theme_auto: "Аутоматски (прати тему)",

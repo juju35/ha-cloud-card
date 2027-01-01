@@ -87,6 +87,7 @@ export default {
   zoom_out: "Späť na kompaktné zobrazenie",
   ed_title: "Názov",
   ed_remote_entity: "Snímač Remote UI",
+  ed_animations: "Animácie",
   ed_illustration: "Ilustrovaný banner",
   ed_illustration_theme: "Téma bannera",
   theme_auto: "Automaticky (podľa témy)",

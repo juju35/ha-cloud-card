@@ -87,6 +87,7 @@ export default {
   zoom_out: "Atpakaļ uz kompakto skatu",
   ed_title: "Virsraksts",
   ed_remote_entity: "Sensors Remote UI",
+  ed_animations: "Animācijas",
   ed_illustration: "Ilustrēts baneris",
   ed_illustration_theme: "Banera motīvs",
   theme_auto: "Automātiski (pēc tēmas)",

@@ -87,6 +87,7 @@ export default {
   zoom_out: "Terug naar de compacte weergave",
   ed_title: "Titel",
   ed_remote_entity: "Remote UI-sensor",
+  ed_animations: "Animaties",
   ed_illustration: "Geïllustreerde banner",
   ed_illustration_theme: "Thema van de banner",
   theme_auto: "Automatisch (volgt het thema)",

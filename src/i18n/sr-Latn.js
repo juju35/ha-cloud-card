@@ -87,6 +87,7 @@ export default {
   zoom_out: "Nazad na kompaktni prikaz",
   ed_title: "Naslov",
   ed_remote_entity: "Senzor Remote UI",
+  ed_animations: "Animacije",
   ed_illustration: "Ilustrovani baner",
   ed_illustration_theme: "Tema banera",
   theme_auto: "Automatski (prati temu)",

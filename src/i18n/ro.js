@@ -87,6 +87,7 @@ export default {
   zoom_out: "Înapoi la vizualizarea compactă",
   ed_title: "Titlu",
   ed_remote_entity: "Senzor Remote UI",
+  ed_animations: "Animații",
   ed_illustration: "Banner ilustrat",
   ed_illustration_theme: "Tema bannerului",
   theme_auto: "Automat (urmează tema)",

@@ -87,6 +87,7 @@ export default {
   zoom_out: "Tillbaka till kompakt vy",
   ed_title: "Titel",
   ed_remote_entity: "Remote UI-sensor",
+  ed_animations: "Animationer",
   ed_illustration: "Illustrerad banner",
   ed_illustration_theme: "Bannerns tema",
   theme_auto: "Automatiskt (följer temat)",

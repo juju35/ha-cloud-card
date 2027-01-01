@@ -87,6 +87,7 @@ export default {
   zoom_out: "Zpět na kompaktní zobrazení",
   ed_title: "Název",
   ed_remote_entity: "Senzor Remote UI",
+  ed_animations: "Animace",
   ed_illustration: "Ilustrovaný banner",
   ed_illustration_theme: "Motiv banneru",
   theme_auto: "Automaticky (podle motivu)",

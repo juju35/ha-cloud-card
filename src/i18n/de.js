@@ -87,6 +87,7 @@ export default {
   zoom_out: "Zurück zur kompakten Ansicht",
   ed_title: "Titel",
   ed_remote_entity: "Remote-UI-Sensor",
+  ed_animations: "Animationen",
   ed_illustration: "Illustriertes Banner",
   ed_illustration_theme: "Banner-Design",
   theme_auto: "Automatisch (folgt dem Design)",

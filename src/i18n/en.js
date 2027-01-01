@@ -87,6 +87,7 @@ export default {
   zoom_out: "Back to the compact view",
   ed_title: "Title",
   ed_remote_entity: "Remote UI sensor",
+  ed_animations: "Animations",
   ed_illustration: "Illustrated banner",
   ed_illustration_theme: "Banner theme",
   theme_auto: "Automatic (follows the theme)",
