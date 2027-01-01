@@ -87,6 +87,7 @@ export default {
   zoom_out: "Vissza a kompakt nézethez",
   ed_title: "Cím",
   ed_remote_entity: "Remote UI érzékelő",
+  ed_animations: "Animációk",
   ed_illustration: "Illusztrált fejléc",
   ed_illustration_theme: "Fejléc témája",
   theme_auto: "Automatikus (a témát követi)",

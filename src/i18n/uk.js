@@ -87,6 +87,7 @@ export default {
   zoom_out: "Повернутися до компактного вигляду",
   ed_title: "Заголовок",
   ed_remote_entity: "Датчик Remote UI",
+  ed_animations: "Анімації",
   ed_illustration: "Ілюстрований банер",
   ed_illustration_theme: "Тема банера",
   theme_auto: "Автоматично (за темою)",

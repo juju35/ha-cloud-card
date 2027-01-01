@@ -87,6 +87,7 @@ export default {
   zoom_out: "Revenir à la vue compacte",
   ed_title: "Titre",
   ed_remote_entity: "Capteur Remote UI",
+  ed_animations: "Animations",
   ed_illustration: "Bandeau illustré",
   ed_illustration_theme: "Thème du bandeau",
   theme_auto: "Automatique (suit le thème)",

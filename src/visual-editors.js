@@ -4,7 +4,7 @@
 import { lang, t } from "./helpers.js";
 
 // Options on by default (left out of the YAML while on), and off by default (left out while off).
-export const ON_BY_DEFAULT = ["illustration", "show_indicators", "show_services", "show_buttons", "latency", "zoom"];
+export const ON_BY_DEFAULT = ["illustration", "animations", "show_indicators", "show_services", "show_buttons", "latency", "zoom"];
 export const OFF_BY_DEFAULT = ["hide_url"];
 export const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["sr", "Српски"], ["sr-Latn", "Srpski (latinica)"],
@@ -31,7 +31,7 @@ export class CloudCardEditor extends HTMLElement {
   // The mini card's editor has the full card's options too: its unfolded view uses them.
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["illustration", "show_indicators", "show_services", "show_buttons", "latency", "hide_url"];
+    const toggles = ["illustration", "animations", "show_indicators", "show_services", "show_buttons", "latency", "hide_url"];
     if (this.constructor.mini) toggles.unshift("zoom");
     return [
       { name: "title", selector: { text: {} } },

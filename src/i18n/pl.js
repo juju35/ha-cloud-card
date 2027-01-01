@@ -87,6 +87,7 @@ export default {
   zoom_out: "Wróć do widoku kompaktowego",
   ed_title: "Tytuł",
   ed_remote_entity: "Czujnik Remote UI",
+  ed_animations: "Animacje",
   ed_illustration: "Ilustrowany baner",
   ed_illustration_theme: "Motyw banera",
   theme_auto: "Automatycznie (według motywu)",

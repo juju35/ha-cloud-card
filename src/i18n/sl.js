@@ -87,6 +87,7 @@ export default {
   zoom_out: "Nazaj na strnjen pogled",
   ed_title: "Naslov",
   ed_remote_entity: "Senzor Remote UI",
+  ed_animations: "Animacije",
   ed_illustration: "Ilustrirana pasica",
   ed_illustration_theme: "Tema pasice",
   theme_auto: "Samodejno (sledi temi)",

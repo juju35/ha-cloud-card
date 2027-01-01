@@ -87,6 +87,7 @@ export default {
   zoom_out: "Επιστροφή στη συμπαγή προβολή",
   ed_title: "Τίτλος",
   ed_remote_entity: "Αισθητήρας Remote UI",
+  ed_animations: "Κινούμενα σχέδια",
   ed_illustration: "Εικονογραφημένο banner",
   ed_illustration_theme: "Θέμα του banner",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

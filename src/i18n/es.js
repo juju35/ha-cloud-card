@@ -87,6 +87,7 @@ export default {
   zoom_out: "Volver a la vista compacta",
   ed_title: "Título",
   ed_remote_entity: "Sensor Remote UI",
+  ed_animations: "Animaciones",
   ed_illustration: "Cabecera ilustrada",
   ed_illustration_theme: "Tema de la cabecera",
   theme_auto: "Automático (sigue el tema)",

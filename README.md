@@ -139,6 +139,7 @@ zoom: true
 | `title` | both | « Home Assistant Cloud » (mini: « Cloud ») | Card title |
 | `remote_entity` | both | Discovered | The cloud integration's **Remote UI** binary sensor, used for the availability and the « down for » durations. Found in the entity registry (platform `cloud`, whatever its name), else `binary_sensor.remote_ui` |
 | `illustration` | both | `true` | The animated illustration as header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `uptime_days` | both | `30` | Period of the availability indicator, 1 to 30 days (shorter when the recorder keeps less history) |
 | `show_indicators` | both | `true` | The latency, availability and certificate indicators |
